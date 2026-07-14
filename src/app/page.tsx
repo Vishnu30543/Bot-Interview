@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import { useInterviewState } from '../hooks/useInterviewState';
 import { useKnowledgeBase } from '../hooks/useKnowledgeBase';
 import { VoiceController } from '../components/VoiceController';
@@ -43,13 +44,22 @@ export default function Home() {
     <main className={styles.main}>
       <header className={styles.header}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-          <div>
-            <h1 className={styles.title}>AI Interview Assistant</h1>
-            <p className={styles.subtitle}>Real-time voice interviews with AI-powered report</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', textAlign: 'left' }}>
+            <Image 
+              src="/logo.png" 
+              alt="Logo" 
+              width={44} 
+              height={44} 
+              style={{ borderRadius: '12px', boxShadow: '0 0 20px rgba(124, 109, 240, 0.3)' }} 
+            />
+            <div>
+              <h1 className={styles.title}>AI Interview Assistant</h1>
+              <p className={styles.subtitle}>Real-time voice interviews with AI-powered report</p>
+            </div>
           </div>
           <button 
             onClick={() => setShowSettings(true)}
-            style={{ padding: '0.6rem', borderRadius: '50%', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--text-secondary)', cursor: 'pointer', display: 'flex' }}
+            className={styles.settingsBtn}
             title="API Settings"
           >
             <Settings size={20} />

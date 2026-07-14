@@ -39,10 +39,17 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--background);
   background-image:
-    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(124, 109, 240, 0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(167, 139, 250, 0.08) 0%, transparent 60%);
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(124, 109, 240, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(167, 139, 250, 0.12) 0%, transparent 60%);
   background-attachment: fixed;
+  animation: bgPulse 8s alternate infinite ease-in-out;
+}
+
+@keyframes bgPulse {
+  0% { background-color: var(--background); }
+  100% { background-color: #0c0f1c; }
 }
 
 /* ── Glass Panel ─────────────────────────────────────── */
@@ -95,7 +102,8 @@ p { line-height: 1.6; }
 
 /* ── Buttons ──────────────────────────────────────────── */
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), #9b8bf4);
+  background: linear-gradient(135deg, var(--primary) 0%, #9b8bf4 50%, var(--primary) 100%);
+  background-size: 200% auto;
   color: white;
   border: none;
   padding: 0.75rem 1.5rem;
@@ -103,7 +111,7 @@ p { line-height: 1.6; }
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -112,8 +120,9 @@ p { line-height: 1.6; }
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 24px rgba(124, 109, 240, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(124, 109, 240, 0.45);
+  background-position: right center;
 }
 
 .btn-primary:active { transform: scale(0.98); }
