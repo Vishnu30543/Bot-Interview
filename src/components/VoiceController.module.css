@@ -1,8 +1,14 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  height: 100%;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .container {
+    height: 100%;
+    gap: 1.25rem;
+  }
 }
 
 /* ── Header ──────────────────────────────────────────── */
@@ -79,13 +85,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 180px;
+  min-height: 200px;
+  padding: 1rem 0;
   gap: 0;
 }
 
 .orb {
-  width: 100px;
-  height: 100px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #9b8bf4, #5b4fd9 60%, #3730a3);
   box-shadow:
@@ -96,6 +103,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .orb {
+    width: 100px;
+    height: 100px;
+  }
 }
 
 @keyframes breathe {
@@ -280,4 +294,17 @@
 
 .reportBtn:active {
   transform: scale(0.98);
+}
+
+/* ── KB active badge (shown during active session) ───────── */
+.kbActiveBadge {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  background: rgba(129, 140, 248, 0.1);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  padding: 0.2rem 0.65rem;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
 }

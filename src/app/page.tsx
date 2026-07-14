@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useInterviewState } from '../hooks/useInterviewState';
+import { useKnowledgeBase } from '../hooks/useKnowledgeBase';
 import { VoiceController } from '../components/VoiceController';
 import { TranscriptFeed } from '../components/TranscriptFeed';
 import { ReportModal } from '../components/ReportModal';
@@ -14,6 +15,19 @@ export default function Home() {
     error, startCall, endCall, isPaused, togglePause,
     report, reportLoading, reportError, showReport, setShowReport, generateReport,
   } = useInterviewState();
+
+  const {
+    kbText, kbFileName, kbLoading, kbError, kbTruncated,
+    uploadFile, clearKb,
+  } = useKnowledgeBase();
+
+  const handleStart = (topic: string) => {
+    startCall(topic, kbText);
+  };
+
+  const handleGetReport = () => {
+    generateReport(kbText);
+  };
 
   return (
     <main className={styles.main}>
@@ -30,16 +44,24 @@ export default function Home() {
             error={error}
             isPaused={isPaused}
             hasTranscripts={transcripts.length > 0}
-            onStart={startCall}
+            onStart={handleStart}
             onEnd={endCall}
             onTogglePause={togglePause}
-            onGetReport={generateReport}
+            onGetReport={handleGetReport}
+            kbText={kbText}
+            kbFileName={kbFileName}
+            kbLoading={kbLoading}
+            kbError={kbError}
+            kbTruncated={kbTruncated}
+            onKbUpload={uploadFile}
+            onKbClear={clearKb}
           />
 
           <div className={styles.instructionsCard}>
             <p className={styles.instructionsTitle}>How it works</p>
             <ul className={styles.instructionsList}>
               <li>Allow microphone access when prompted by your browser.</li>
+              <li>Optionally upload a PDF/TXT as a knowledge base before starting.</li>
               <li>Wait for the AI to finish speaking before you reply.</li>
               <li>Answer all questions naturally — the transcript is recorded live.</li>
               <li>When done, click <strong style={{ color: '#a5b4fc' }}>Get Interview Report</strong> for a full AI analysis.</li>
@@ -81,7 +103,7 @@ export default function Home() {
           loading={reportLoading}
           error={reportError}
           onClose={() => setShowReport(false)}
-          onRetry={generateReport}
+          onRetry={handleGetReport}
         />
       )}
     </main>

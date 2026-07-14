@@ -106,12 +106,25 @@ function parseReportJSON(text: string) {
   }
 }
 
-function buildPrompt(conversation: { role: string; content: string }[]) {
+function buildPrompt(
+  conversation: { role: string; content: string }[],
+  kbText?: string | null,
+) {
   const formatted = conversation
     .map((m) => `${m.role === 'user' ? 'Candidate' : 'Interviewer'}: ${m.content}`)
     .join('\n\n');
 
-  return `You are an expert technical interviewer. Analyze the following interview transcript and produce a comprehensive evaluation report.
+  let kbSection = '';
+  if (kbText) {
+    kbSection = `\n\nREFERENCE ANSWER KEY (from uploaded knowledge base):
+Use the following expected answers / rubric to validate and score the candidate's responses more strictly.
+Penalise answers that miss key concepts present in the answer key. Reference specific missing points in the feedback.
+
+${kbText.slice(0, 8000)}
+`;
+  }
+
+  return `You are an expert technical interviewer. Analyze the following interview transcript and produce a comprehensive evaluation report.${kbSection}
 
 TRANSCRIPT:
 ${formatted}
@@ -137,7 +150,7 @@ Return ONLY a valid JSON object (no markdown, no extra text) with this exact sch
 Rules:
 - Only include exchanges where the interviewer asked a substantive question and the candidate answered
 - Be encouraging but honest
-- Score generously (minimum 5 for any real attempt)
+- Score generously (minimum 5 for any real attempt)${kbText ? '\n- Use the Reference Answer Key above to score with precision' : ''}
 - Keep all text concise`;
 }
 
@@ -219,6 +232,8 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const conversation: { role: string; content: string }[] = body.conversation ?? [];
+    const kbText: string | null = body.kbText ?? null;
+
 
     if (!conversation || conversation.length === 0) {
       return NextResponse.json({ error: 'Missing conversation' }, { status: 400 });
@@ -229,7 +244,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No candidate answers found in conversation' }, { status: 400 });
     }
 
-    const prompt = buildPrompt(conversation);
+    const prompt = buildPrompt(conversation, kbText);
 
     // 1️⃣ Try Groq first
     let report = await tryGroq(prompt);

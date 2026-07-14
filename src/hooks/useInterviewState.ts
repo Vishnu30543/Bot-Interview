@@ -131,7 +131,7 @@ export function useInterviewState() {
     };
   }, []);
 
-  const generateReport = useCallback(async () => {
+  const generateReport = useCallback(async (kbText?: string | null) => {
     const currentTranscripts = transcriptsRef.current;
     const userMessages = currentTranscripts.filter((t) => t.role === 'user');
 
@@ -144,11 +144,18 @@ export function useInterviewState() {
     setReportError(null);
     setShowReport(true);
 
+    console.log(
+      `[KB] generateReport — kbText=${kbText ? `${kbText.length} chars` : 'null'}`
+    );
+
     try {
       const response = await fetch('/api/evaluate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ conversation: currentTranscripts }),
+        body: JSON.stringify({
+          conversation: currentTranscripts,
+          kbText: kbText ?? null,
+        }),
       });
 
       if (!response.ok) {
@@ -165,7 +172,7 @@ export function useInterviewState() {
     }
   }, []);
 
-  const startCallWithConfig = useCallback((topic: string) => {
+  const startCallWithConfig = useCallback((topic: string, kbText?: string | null) => {
     if (!vapiRef.current) {
       setError('Vapi is not initialized. Please check your API keys.');
       return;
@@ -173,15 +180,32 @@ export function useInterviewState() {
     setStatus('connecting');
     setError(null);
 
+    const topicGuideSection = kbText
+      ? `\n\nCRITICAL INSTRUCTION: You MUST strictly base your interview questions on the KNOWLEDGE BASE provided below. Ask specific questions that test the candidate's understanding of the facts, code, and concepts mentioned in this text. Do not ask generic questions.\n\nKNOWLEDGE BASE:\n${kbText.slice(0, 6000)}`
+      : '';
+
+    console.log(
+      `[KB] startCall — kbText=${kbText ? `${kbText.length} chars` : 'null'}`,
+      topicGuideSection ? '→ injecting into VAPI system prompt' : '→ no KB injection'
+    );
+
+    const firstMsg = topic.trim()
+      ? `Hello! Let's begin the interview on ${topic.trim()}.`
+      : `Hello! Let's begin the interview.`;
+
+    const systemRoleText = topic.trim()
+      ? `You are a technical interviewer for ${topic.trim()}.`
+      : `You are a technical interviewer.`;
+
     vapiRef.current.start({
       name: 'Interviewer',
-      firstMessage: `Hello! Let's begin the interview on ${topic}.`,
+      firstMessage: firstMsg,
       model: {
         provider: 'openai',
         model: 'gpt-3.5-turbo',
         messages: [{
           role: 'system',
-          content: `You are a technical interviewer for ${topic}. Wait patiently for the candidate to finish their thoughts. If they give a very short answer, ask them to elaborate. Be conversational and encouraging.`,
+          content: `${systemRoleText} Wait patiently for the candidate to finish their thoughts. If they give a very short answer, ask them to elaborate. Be conversational and encouraging.${topicGuideSection}`,
         }],
       },
       voice: {
