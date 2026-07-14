@@ -1,0 +1,209 @@
+.feedContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Empty state ─────────────────────────────────────── */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 200px;
+  text-align: center;
+  color: #4b5563;
+  gap: 0.75rem;
+}
+
+.emptyState p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  max-width: 220px;
+  color: #4b5563;
+}
+
+/* ── Message rows ────────────────────────────────────── */
+.messageRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.messageRowUser      { align-items: flex-end; }
+.messageRowAssistant { align-items: flex-start; }
+
+/* ── Message content ─────────────────────────────────── */
+.messageContent {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  max-width: 82%;
+}
+
+.messageContentUser { flex-direction: row-reverse; }
+
+/* ── Avatars ─────────────────────────────────────────── */
+.avatar {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.avatarUser {
+  background: linear-gradient(135deg, #7c6df0, #9b8bf4);
+  box-shadow: 0 2px 8px rgba(124, 109, 240, 0.3);
+}
+
+.avatarAssistant {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ── Chat bubbles ────────────────────────────────────── */
+.bubble {
+  padding: 0.65rem 1.1rem;
+  border-radius: 18px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.bubbleAssistant {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom-left-radius: 4px;
+  color: #cbd5e1;
+}
+
+.bubbleUser {
+  background: linear-gradient(135deg, #6d5fe6, #7c6df0);
+  border-bottom-right-radius: 4px;
+  color: white;
+  box-shadow: 0 2px 12px rgba(124, 109, 240, 0.25);
+}
+
+/* ── Evaluation card ─────────────────────────────────── */
+.evaluationCard {
+  width: 100%;
+  max-width: 340px;
+  margin-top: 0.15rem;
+  background: rgba(12, 15, 28, 0.8);
+  border: 1px solid rgba(124, 109, 240, 0.18);
+  border-radius: 14px;
+  font-size: 0.78rem;
+  padding: 0.875rem 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.evalHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.evalTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.evalScore {
+  margin-left: auto;
+  font-weight: 700;
+  color: #818cf8;
+  background: rgba(124, 109, 240, 0.15);
+  border: 1px solid rgba(124, 109, 240, 0.25);
+  padding: 0.15rem 0.55rem;
+  border-radius: 99px;
+  font-size: 0.72rem;
+}
+
+.evalSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+  margin-top: 0.6rem;
+}
+
+.evalList {
+  list-style: none;
+  color: #94a3b8;
+  padding-left: 0;
+}
+
+.evalList li {
+  position: relative;
+  padding-left: 0.85rem;
+  margin-bottom: 0.2rem;
+  line-height: 1.5;
+}
+
+.evalList li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: rgba(255, 255, 255, 0.25);
+  font-weight: 700;
+}
+
+.evalFeedback {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #6b7280;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* ── Interim bubble ──────────────────────────────────── */
+.interimRow {
+  opacity: 0.65;
+}
+
+.interimBubble {
+  background: rgba(124, 109, 240, 0.12) !important;
+  border: 1px dashed rgba(124, 109, 240, 0.35) !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.typingIndicator {
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #818cf8;
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.2; }
+  50%       { opacity: 1; }
+}

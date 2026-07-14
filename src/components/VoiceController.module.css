@@ -1,0 +1,283 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #e2e8f0;
+  letter-spacing: -0.01em;
+}
+
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+/* ── Input group ─────────────────────────────────────── */
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input::placeholder { color: #4b5563; }
+
+.input:focus {
+  outline: none;
+  border-color: rgba(124, 109, 240, 0.6);
+  box-shadow: 0 0 0 3px rgba(124, 109, 240, 0.12);
+}
+
+/* ── Active state visualizer ─────────────────────────── */
+.activeVisualizer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  gap: 0;
+}
+
+.orb {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9b8bf4, #5b4fd9 60%, #3730a3);
+  box-shadow:
+    0 0 0 8px rgba(124, 109, 240, 0.08),
+    0 0 40px rgba(124, 109, 240, 0.35),
+    0 0 80px rgba(124, 109, 240, 0.15);
+  animation: breathe 3s infinite ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 8px rgba(124, 109, 240, 0.08),
+      0 0 40px rgba(124, 109, 240, 0.35),
+      0 0 80px rgba(124, 109, 240, 0.15);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 0 0 14px rgba(124, 109, 240, 0.06),
+      0 0 60px rgba(124, 109, 240, 0.5),
+      0 0 120px rgba(124, 109, 240, 0.2);
+  }
+}
+
+.orbPaused {
+  animation: none;
+  background: radial-gradient(circle at 35% 35%, #4b5563, #374151);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Status text ─────────────────────────────────────── */
+.statusText {
+  margin-top: 1.25rem;
+  color: #6b7280;
+  font-size: 0.85rem;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.01em;
+}
+
+/* ── Countdown button ────────────────────────────────── */
+.countdownBtn {
+  margin-top: 1.25rem;
+  height: 40px;
+  background: rgba(124, 109, 240, 0.12);
+  border: 1px solid rgba(124, 109, 240, 0.4);
+  color: #c4b5fd;
+  padding: 0 1.25rem;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse-border 2s infinite;
+  letter-spacing: 0.01em;
+}
+
+.countdownBtn:hover {
+  background: rgba(124, 109, 240, 0.25);
+  color: white;
+  transform: translateY(-1px);
+}
+
+@keyframes pulse-border {
+  0%   { box-shadow: 0 0 0 0   rgba(124, 109, 240, 0.5); }
+  70%  { box-shadow: 0 0 0 8px rgba(124, 109, 240, 0); }
+  100% { box-shadow: 0 0 0 0   rgba(124, 109, 240, 0); }
+}
+
+/* ── Action buttons row ──────────────────────────────── */
+.actionRow {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btnSecondary {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d1d5db;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: inherit;
+}
+
+.btnSecondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.btnDanger {
+  flex: 1;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  color: #fca5a5;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: inherit;
+}
+
+.btnDanger:hover {
+  background: rgba(248, 113, 113, 0.2);
+  border-color: rgba(248, 113, 113, 0.4);
+  transform: translateY(-1px);
+}
+
+/* ── Divider ─────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  margin: 0.25rem 0;
+}
+
+/* ── Topic badge (active state) ──────────────────────── */
+.topicBadge {
+  font-size: 0.75rem;
+  color: #818cf8;
+  background: rgba(124, 109, 240, 0.1);
+  border: 1px solid rgba(124, 109, 240, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 99px;
+  font-weight: 500;
+  align-self: center;
+}
+
+/* ── Error box ───────────────────────────────────────── */
+.errorBox {
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  color: #fca5a5;
+  padding: 0.875rem 1rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+
+/* ── Get Report button ───────────────────────────────── */
+.reportBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  background: rgba(129, 140, 248, 0.08);
+  color: #a5b4fc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+
+.reportBtn:hover {
+  background: rgba(129, 140, 248, 0.16);
+  border-color: rgba(129, 140, 248, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(129, 140, 248, 0.15);
+}
+
+.reportBtn:active {
+  transform: scale(0.98);
+}
