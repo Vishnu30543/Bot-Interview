@@ -27,8 +27,9 @@ export interface InterviewReport {
   questions: QuestionReport[];
   fallback?: boolean;
 }
+import { ApiKeys } from './useSettings';
 
-export function useInterviewState() {
+export function useInterviewState(apiKeys: ApiKeys) {
   const [status, setStatus] = useState<'inactive' | 'connecting' | 'active'>('inactive');
   const [transcripts, setTranscripts] = useState<TranscriptMessage[]>([]);
   const transcriptsRef = useRef<TranscriptMessage[]>([]);
@@ -45,7 +46,7 @@ export function useInterviewState() {
   const vapiRef = useRef<any>(null);
 
   useEffect(() => {
-    const publicKey = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY;
+    const publicKey = apiKeys.vapiKey || process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY;
     if (!publicKey) {
       console.warn('Vapi Public Key is missing.');
       return;
@@ -129,7 +130,7 @@ export function useInterviewState() {
       vapi.stop();
       vapi.removeAllListeners();
     };
-  }, []);
+  }, [apiKeys.vapiKey]);
 
   const generateReport = useCallback(async (kbText?: string | null) => {
     const currentTranscripts = transcriptsRef.current;
@@ -149,28 +150,30 @@ export function useInterviewState() {
     );
 
     try {
-      const response = await fetch('/api/evaluate', {
+      const res = await fetch('/api/evaluate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           conversation: currentTranscripts,
           kbText: kbText ?? null,
+          groqKey: apiKeys.groqKey,
+          geminiKey: apiKeys.geminiKey,
         }),
       });
 
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
         throw new Error(data?.error || 'Failed to generate report');
       }
 
-      const data = await response.json();
+      const data = await res.json();
       setReport({ ...data.report, fallback: data.fallback });
     } catch (err: any) {
       setReportError(err?.message || 'Failed to generate report. Please try again.');
     } finally {
       setReportLoading(false);
     }
-  }, []);
+  }, [apiKeys.groqKey, apiKeys.geminiKey]);
 
   const startCallWithConfig = useCallback((topic: string, kbText?: string | null) => {
     if (!vapiRef.current) {

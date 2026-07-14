@@ -6,15 +6,20 @@ import { useKnowledgeBase } from '../hooks/useKnowledgeBase';
 import { VoiceController } from '../components/VoiceController';
 import { TranscriptFeed } from '../components/TranscriptFeed';
 import { ReportModal } from '../components/ReportModal';
-import { MessageSquare } from 'lucide-react';
+import { MessageSquare, Settings } from 'lucide-react';
+import { useSettings } from '../hooks/useSettings';
+import { SettingsModal } from '../components/SettingsModal';
 import styles from './page.module.css';
 
 export default function Home() {
+  const [showSettings, setShowSettings] = React.useState(false);
+  const { keys, saveKeys, freeCallsRemaining, decrementFreeCalls, isLoaded } = useSettings();
+
   const {
     status, transcripts, interimTranscript,
     error, startCall, endCall, isPaused, togglePause,
     report, reportLoading, reportError, showReport, setShowReport, generateReport,
-  } = useInterviewState();
+  } = useInterviewState(keys);
 
   const {
     kbText, kbFileName, kbLoading, kbError, kbTruncated,
@@ -22,7 +27,12 @@ export default function Home() {
   } = useKnowledgeBase();
 
   const handleStart = (topic: string) => {
+    if (freeCallsRemaining <= 0 && (!keys.vapiKey || !keys.groqKey || !keys.geminiKey)) {
+      setShowSettings(true);
+      return;
+    }
     startCall(topic, kbText);
+    decrementFreeCalls();
   };
 
   const handleGetReport = () => {
@@ -32,14 +42,26 @@ export default function Home() {
   return (
     <main className={styles.main}>
       <header className={styles.header}>
-        <h1 className={styles.title}>AI Interview Assistant</h1>
-        <p className={styles.subtitle}>Real-time voice interviews with AI-powered report</p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+          <div>
+            <h1 className={styles.title}>AI Interview Assistant</h1>
+            <p className={styles.subtitle}>Real-time voice interviews with AI-powered report</p>
+          </div>
+          <button 
+            onClick={() => setShowSettings(true)}
+            style={{ padding: '0.6rem', borderRadius: '50%', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--text-secondary)', cursor: 'pointer', display: 'flex' }}
+            title="API Settings"
+          >
+            <Settings size={20} />
+          </button>
+        </div>
       </header>
 
       <div className={styles.layout}>
         {/* Left Column: Controls */}
         <div className={styles.leftColumn}>
           <VoiceController
+            freeCallsRemaining={freeCallsRemaining}
             status={status}
             error={error}
             isPaused={isPaused}
@@ -104,6 +126,16 @@ export default function Home() {
           error={reportError}
           onClose={() => setShowReport(false)}
           onRetry={handleGetReport}
+        />
+      )}
+
+      {isLoaded && (
+        <SettingsModal
+          isOpen={showSettings}
+          onClose={() => setShowSettings(false)}
+          initialKeys={keys}
+          onSave={saveKeys}
+          freeCallsRemaining={freeCallsRemaining}
         />
       )}
     </main>

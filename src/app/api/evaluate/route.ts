@@ -2,9 +2,7 @@ import { NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
 import Groq from 'groq-sdk';
 
-// ─── Clients ──────────────────────────────────────────────────────────────────
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-const gemini = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+// Clients will be instantiated lazily to avoid crashing on missing env vars
 
 // ─── Groq models (primary) ────────────────────────────────────────────────────
 const GROQ_MODELS = [
@@ -155,15 +153,18 @@ Rules:
 }
 
 // ─── PRIMARY: Groq ────────────────────────────────────────────────────────────
-async function tryGroq(prompt: string): Promise<any | null> {
-  if (!process.env.GROQ_API_KEY || process.env.GROQ_API_KEY === 'your_groq_api_key_here') {
-    console.warn('⚠ GROQ_API_KEY not configured — skipping Groq');
+async function tryGroq(prompt: string, groqKey?: string | null): Promise<any | null> {
+  const key = (groqKey || process.env.GROQ_API_KEY || '').trim();
+  if (!key || key === 'your_groq_api_key_here') {
+    console.warn('⚠ GROQ API key not configured — skipping Groq');
     return null;
   }
 
+  const client = new Groq({ apiKey: key });
+
   for (const model of GROQ_MODELS) {
     try {
-      const completion = await groq.chat.completions.create({
+      const completion = await client.chat.completions.create({
         model,
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.4,
@@ -191,11 +192,19 @@ async function tryGroq(prompt: string): Promise<any | null> {
 }
 
 // ─── FALLBACK: Gemini ─────────────────────────────────────────────────────────
-async function tryGemini(prompt: string): Promise<any | null> {
+async function tryGemini(prompt: string, geminiKey?: string | null): Promise<any | null> {
+  const key = (geminiKey || process.env.GEMINI_API_KEY || '').trim();
+  if (!key || key === 'your_gemini_api_key_here') {
+    console.warn('⚠ GEMINI API key not configured — skipping Gemini');
+    return null;
+  }
+
+  const client = new GoogleGenAI({ apiKey: key });
+
   for (const model of GEMINI_MODELS) {
     for (let attempt = 0; attempt <= 1; attempt++) {
       try {
-        const response = await gemini.models.generateContent({
+        const response = await client.models.generateContent({
           model,
           contents: prompt,
           config: { responseMimeType: 'application/json' },
@@ -233,7 +242,8 @@ export async function POST(request: Request) {
     const body = await request.json();
     const conversation: { role: string; content: string }[] = body.conversation ?? [];
     const kbText: string | null = body.kbText ?? null;
-
+    const groqKey: string | null = body.groqKey ?? null;
+    const geminiKey: string | null = body.geminiKey ?? null;
 
     if (!conversation || conversation.length === 0) {
       return NextResponse.json({ error: 'Missing conversation' }, { status: 400 });
@@ -247,12 +257,12 @@ export async function POST(request: Request) {
     const prompt = buildPrompt(conversation, kbText);
 
     // 1️⃣ Try Groq first
-    let report = await tryGroq(prompt);
+    let report = await tryGroq(prompt, groqKey);
     let provider = 'groq';
 
     // 2️⃣ Fallback to Gemini
     if (!report) {
-      report = await tryGemini(prompt);
+      report = await tryGemini(prompt, geminiKey);
       provider = 'gemini';
     }
 

@@ -4,6 +4,7 @@ import { KnowledgeBaseUploader } from './KnowledgeBaseUploader';
 import styles from './VoiceController.module.css';
 
 interface VoiceControllerProps {
+  freeCallsRemaining: number;
   status: 'inactive' | 'connecting' | 'active';
   error: string | null;
   isPaused: boolean;
@@ -23,6 +24,7 @@ interface VoiceControllerProps {
 }
 
 export function VoiceController({
+  freeCallsRemaining,
   status, error, isPaused, hasTranscripts,
   onStart, onEnd, onTogglePause, onGetReport,
   kbText, kbFileName, kbLoading, kbError, kbTruncated,
@@ -105,6 +107,9 @@ export function VoiceController({
             <Play size={16} />
             Start Interview
           </button>
+          <div style={{ textAlign: 'center', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+            🎁 {freeCallsRemaining} free interviews remaining
+          </div>
 
           {/* Get Report button — only shows after interview has messages */}
           {hasTranscripts && (
