@@ -14,7 +14,7 @@ import styles from './page.module.css';
 
 export default function Home() {
   const [showSettings, setShowSettings] = React.useState(false);
-  const { keys, saveKeys, freeCallsRemaining, decrementFreeCalls, isLoaded } = useSettings();
+  const { keys, saveKeys, freeCallsRemaining, decrementFreeCalls, isLoaded, theme, toggleTheme } = useSettings();
 
   const {
     status, transcripts, interimTranscript,
@@ -146,6 +146,8 @@ export default function Home() {
           initialKeys={keys}
           onSave={saveKeys}
           freeCallsRemaining={freeCallsRemaining}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
       )}
     </main>

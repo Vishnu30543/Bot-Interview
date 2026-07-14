@@ -84,6 +84,7 @@ export function VoiceController({
                 onChange={(e) => setTopic(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="e.g. System Design, Python, Behavioral…"
+                autoFocus
               />
             </div>
           )}

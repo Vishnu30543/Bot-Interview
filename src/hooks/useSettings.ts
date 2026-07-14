@@ -6,6 +6,8 @@ export interface ApiKeys {
   geminiKey: string;
 }
 
+export type Theme = 'dark' | 'light';
+
 export function useSettings() {
   const [keys, setKeys] = useState<ApiKeys>({
     vapiKey: '',
@@ -14,6 +16,7 @@ export function useSettings() {
   });
 
   const [freeCallsRemaining, setFreeCallsRemaining] = useState<number>(8);
+  const [theme, setTheme] = useState<Theme>('dark');
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -24,12 +27,16 @@ export function useSettings() {
     const savedCalls = localStorage.getItem('free_calls_remaining');
     const parsedCalls = savedCalls !== null ? parseInt(savedCalls, 10) : 8;
 
+    const savedTheme = (localStorage.getItem('app_theme') as Theme) || 'dark';
+
     setKeys({
       vapiKey: savedVapi,
       groqKey: savedGroq,
       geminiKey: savedGemini,
     });
     setFreeCallsRemaining(isNaN(parsedCalls) ? 8 : parsedCalls);
+    setTheme(savedTheme);
+    document.documentElement.setAttribute('data-theme', savedTheme);
     setIsLoaded(true);
   }, []);
 
@@ -48,5 +55,14 @@ export function useSettings() {
     });
   };
 
-  return { keys, saveKeys, freeCallsRemaining, decrementFreeCalls, isLoaded };
+  const toggleTheme = () => {
+    setTheme(prev => {
+      const nextTheme = prev === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('app_theme', nextTheme);
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      return nextTheme;
+    });
+  };
+
+  return { keys, saveKeys, freeCallsRemaining, decrementFreeCalls, theme, toggleTheme, isLoaded };
 }

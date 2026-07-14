@@ -15,11 +15,11 @@
 
 .modal {
   background: var(--bg-card, #1e1e1e);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--surface-border);
   border-radius: 20px;
   width: 90%;
   max-width: 480px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px var(--surface-border);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -28,7 +28,7 @@
 .banner {
   background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
   padding: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--surface-border);
 }
 
 .header {
@@ -48,8 +48,8 @@
   gap: 0.5rem;
 }
 
-.closeBtn {
-  background: rgba(255, 255, 255, 0.1);
+.closeBtn, .themeToggleBtn {
+  background: var(--btn-secondary-bg);
   border: none;
   border-radius: 50%;
   color: var(--text-secondary);
@@ -61,8 +61,8 @@
   transition: all 0.2s;
 }
 
-.closeBtn:hover {
-  background: rgba(255, 255, 255, 0.2);
+.closeBtn:hover, .themeToggleBtn:hover {
+  background: var(--surface-2);
   color: var(--text-primary);
 }
 
@@ -119,8 +119,8 @@
 }
 
 .input {
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-input);
+  border: 1px solid var(--surface-border);
   border-radius: 10px;
   padding: 0.8rem 1rem;
   color: var(--text-primary);
@@ -131,9 +131,9 @@
 
 .input:focus {
   outline: none;
-  border-color: var(--accent-primary, #818cf8);
-  background: rgba(0, 0, 0, 0.3);
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-glow);
 }
 
 .footer {
@@ -142,12 +142,12 @@
   gap: 1rem;
   margin-top: 1rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--surface-border);
 }
 
 .cancelBtn {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--surface-border);
   color: var(--text-primary);
   padding: 0.7rem 1.2rem;
   border-radius: 10px;
@@ -158,7 +158,7 @@
 }
 
 .cancelBtn:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
 }
 
 .saveBtn {
